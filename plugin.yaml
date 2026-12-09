@@ -1,0 +1,11 @@
+name: drex-decide
+version: 0.1.0
+description: "Ask Drex for typed decisions (noul yes/no probability, choice with probabilities, score on a scale) instead of guessing in prose."
+author: Nace.AI
+provides_tools:
+  - drex_decide
+requires_env:
+  - name: DREX_API_KEY
+    description: "Drex API key (https://console.nace.ai)"
+    url: "https://console.nace.ai"
+    secret: true

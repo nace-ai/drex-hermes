@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "drex-hermes"
+version = "0.1.0"
+description = "Hermes Agent plugin: the drex_decide tool for typed decisions (noul, choice, score) from Drex."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Nace.AI" }]
+dependencies = []
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Repository = "https://github.com/nace-ai/drex-hermes"
+
+[project.scripts]
+drex-hermes = "drex_hermes.cli:main"
+
+# Hermes discovers pip plugins through this group; the value must be importable and expose register(ctx).
+[project.entry-points."hermes_agent.plugins"]
+drex-decide = "drex_hermes:register"
+
+# The plugin source stays in this folder (so `cp -R hermes ~/.hermes/plugins/drex-decide` keeps working);
+# the wheel maps it to the importable package `drex_hermes`.
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"__init__.py" = "drex_hermes/__init__.py"
+"plugin.yaml" = "drex_hermes/plugin.yaml"
+"cli.py" = "drex_hermes/cli.py"
+"skills" = "drex_hermes/skills"
+
+[tool.hatch.build.targets.sdist]
+include = ["__init__.py", "cli.py", "plugin.yaml", "skills", "README.md", "LICENSE", "pyproject.toml"]
