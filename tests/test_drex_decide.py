@@ -104,10 +104,10 @@ class FixtureTests(Base):
     def test_model_precedence(self):
         req = fixture("noul.request.json")
         s = self.stub([(200, {}, {"ok": 1}), (200, {}, {"ok": 1})])
-        os.environ["DREX_MODEL"] = "drex-max-v1.2"
+        os.environ["DREX_MODEL"] = "drex-max-v2"
         plugin.drex_decide({"state": req["state"], "questions": req["questions"]})
         plugin.drex_decide({"state": req["state"], "questions": req["questions"], "model": "drex-latest"})
-        self.assertEqual([r["body"]["model"] for r in s.requests], ["drex-max-v1.2", "drex-latest"])
+        self.assertEqual([r["body"]["model"] for r in s.requests], ["drex-max-v2", "drex-latest"])
 
     def test_state_is_not_truncated(self):
         big = "x" * 200_000
